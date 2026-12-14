@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Activities - KMUTT</title>
-    <!-- นำเข้าฟอนต์ Kanit จาก Google Fonts -->
+    <title>Activities - TU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -27,24 +28,25 @@
             overflow: hidden;
         }
 
-        /* ------------------ PRELOADER / WELCOME SCREEN ------------------ */
+        /* ------------------ PRELOADER / WELCOME SCREEN (TU RED) ------------------ */
         .welcome-preloader {
             position: fixed;
             inset: 0;
             width: 100vw;
             height: 100dvh;
-            background: linear-gradient(135deg, #f25525 0%, #e74011 55%, #c73208 100%);
+            background: linear-gradient(135deg, #8b001b 0%, #680014 55%, #47000d 100%);
             z-index: 10000;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 28px;
+            gap: 20px;
             padding: 24px;
             text-align: center;
+            cursor: pointer;
             opacity: 1;
             visibility: visible;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s ease;
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s ease;
         }
 
         .welcome-preloader.fade-out {
@@ -59,29 +61,33 @@
             font-weight: 700;
             letter-spacing: 0.02em;
             line-height: 1.4;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-            animation: welcomeFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            animation: welcomeFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .welcome-skip-hint {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            font-weight: 400;
         }
 
         .loader-spinner {
-            width: 46px;
-            height: 46px;
+            width: 42px;
+            height: 42px;
             border: 4px solid rgba(255, 255, 255, 0.28);
-            border-top-color: #ffffff;
+            border-top-color: #ffd100;
             border-radius: 50%;
-            animation: spinLoader 0.85s linear infinite;
+            animation: spinLoader 0.75s linear infinite;
         }
 
         @keyframes spinLoader {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
 
         @keyframes welcomeFadeUp {
             from {
                 opacity: 0;
-                transform: translateY(14px);
+                transform: translateY(12px);
             }
             to {
                 opacity: 1;
@@ -89,19 +95,18 @@
             }
         }
 
-        /* กรอบหน้าเว็บหลัก */
+        /* ------------------ MAIN PAGE CONTAINER (TU RED BACKGROUND) ------------------ */
         .page-container {
             position: relative;
             width: 100%;
             height: 100%;
-            background: #ffffff;
+            background: linear-gradient(160deg, #8c0620 0%, #6e0016 55%, #4b000e 100%);
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: filter 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* ------------------ FIXED BACKGROUNDS ------------------ */
         .header-bg {
             position: absolute;
             top: 45%;
@@ -109,11 +114,11 @@
             transform: translateY(-50%);
             width: 100%;
             height: 68%;
-            background-image: url('pic/KMUTTBG.png');
+            background-image: url('pic/TUred.png');
             background-size: cover;
             background-position: center;
             z-index: 2;
-            opacity: 1;
+            opacity: 0.45;
             pointer-events: none;
         }
 
@@ -123,26 +128,23 @@
             left: 0;
             width: 100%;
             height: 30%;
-            background-image: url('pic/newBG2.jpeg');
+            background-image: url('pic');
             background-size: cover;
             background-repeat: no-repeat;
             background-position: center bottom;
             z-index: 1;
-            opacity: 0.95;
+            opacity: 0.35;
             pointer-events: none;
         }
 
         .gradient-overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, 
-                rgba(255, 255, 255, 0.55) 0%, 
-                rgba(255, 255, 255, 0.65) 45%, 
-                rgba(255, 255, 255, 0.85) 75%, 
-                rgba(255, 255, 255, 0.98) 100%);
+            inset: 0;
+            background: linear-gradient(180deg,
+                rgba(138, 6, 32, 0.68) 0%,
+                rgba(110, 0, 22, 0.76) 45%,
+                rgba(82, 0, 16, 0.86) 75%,
+                rgba(58, 0, 11, 0.94) 100%);
             z-index: 3;
             pointer-events: none;
         }
@@ -169,20 +171,19 @@
             font-size: clamp(38px, 5.5vw, 64px);
             font-weight: 800;
             letter-spacing: 4px;
-            color: #111111;
+            color: #ffffff;
             text-transform: uppercase;
             line-height: 1;
         }
 
-        h1.activities-title .orange-c {
-            color: #e74011;
+        h1.activities-title .yellow-c {
+            color: #ffd100 !important;
         }
 
         .sub-title {
             font-size: clamp(16px, 2vw, 22px);
             font-weight: 600;
-            color: #4a4a4f;
-            letter-spacing: -0.01em;
+            color: #f3e5e8;
         }
 
         /* ------------------ SCROLLABLE ACTIVITIES AREA ------------------ */
@@ -193,7 +194,7 @@
             padding-bottom: 48px;
             display: flex;
             flex-direction: column;
-            gap: 40px;
+            gap: 32px;
             scroll-behavior: smooth;
         }
 
@@ -204,21 +205,96 @@
             background: transparent;
         }
         .activities-scroll-container::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.25);
             border-radius: 4px;
         }
         .activities-scroll-container::-webkit-scrollbar-thumb:hover {
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.45);
         }
 
         .activity-item {
+            position: relative;
             display: flex;
             align-items: flex-start;
             gap: 36px;
-            padding: 8px 0;
+            padding: 18px 22px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* กรอบรูปภาพด้านซ้าย */
+        .activity-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ------------------ SHORT POST-LOAD SKELETON OVERLAY ------------------ */
+        .skeleton-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            border-radius: 18px;
+            background: #ffffff;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            opacity: 1;
+            transition: opacity 0.25s ease;
+        }
+
+        .skeleton-overlay.is-done {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .sk-block {
+            position: relative;
+            overflow: hidden;
+            background: #eceef2;
+            border-radius: 12px;
+        }
+
+        .sk-block::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            transform: translateX(-100%);
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(158, 0, 28, 0.14) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: skShimmer 0.55s ease-in-out infinite;
+        }
+
+        @keyframes skShimmer {
+            100% { transform: translateX(100%); }
+        }
+
+        .sk-img {
+            width: 320px;
+            height: 110px;
+            flex-shrink: 0;
+        }
+
+        .sk-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .sk-line-sm { width: 100px; height: 14px; }
+        .sk-line-lg { width: 58%; height: 22px; }
+        .sk-line-md { width: 90%; height: 14px; }
+        .sk-line-md.short { width: 72%; }
+
         .activity-img-wrapper {
             display: flex;
             flex-direction: column;
@@ -227,7 +303,6 @@
             width: 320px;
         }
 
-        /* ระบบจัดการเลย์เอาต์รูปภาพอัตโนมัติ */
         .activity-img-grid {
             display: grid;
             gap: 8px;
@@ -245,16 +320,18 @@
             grid-template-columns: repeat(2, 1fr);
         }
         .activity-img-grid.count-2 .activity-img-box {
-            height: 95px;
+            height: 105px;
         }
 
         .activity-img-grid.count-3 {
             grid-template-columns: repeat(2, 1fr);
         }
-        .activity-img-grid.count-3 .activity-img-box:nth-child(1),
-        .activity-img-grid.count-3 .activity-img-box:nth-child(2),
-        .activity-img-grid.count-3 .activity-img-box:nth-child(3) {
-            height: 95px;
+        .activity-img-grid.count-3 .activity-img-box:first-child {
+            grid-column: span 2;
+            height: 120px;
+        }
+        .activity-img-grid.count-3 .activity-img-box:not(:first-child) {
+            height: 90px;
         }
 
         .activity-img-grid.count-more {
@@ -269,14 +346,14 @@
             border-radius: 14px;
             overflow: hidden;
             background: #e5e5ea;
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
             cursor: pointer;
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
         }
 
         .activity-img-box:hover {
             transform: translateY(-3px);
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 16px 30px rgba(139, 0, 27, 0.18);
         }
 
         .activity-img-box img {
@@ -284,7 +361,7 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .activity-img-box:hover img {
@@ -295,23 +372,21 @@
             font-size: 11px;
             color: #6e6e73;
             text-align: center;
-            font-weight: 400;
-            letter-spacing: 0.02em;
         }
 
-        /* ส่วนข้อความทางด้านขวา */
         .activity-info {
             display: flex;
             flex-direction: column;
             gap: 8px;
             flex-grow: 1;
-            padding-top: 4px;
+            padding-top: 2px;
         }
 
+        /* สีแดง มธ. สำหรับป้ายกิจกรรมต่างๆ */
         .activity-date {
             font-size: 13px;
-            font-weight: 600;
-            color: #e74011;
+            font-weight: 700;
+            color: #9e001c;
             letter-spacing: 0.05em;
             text-transform: uppercase;
         }
@@ -320,7 +395,6 @@
             font-size: clamp(19px, 2vw, 24px);
             font-weight: 700;
             color: #1d1d1f;
-            letter-spacing: -0.01em;
             line-height: 1.3;
         }
 
@@ -332,13 +406,12 @@
             max-width: 720px;
         }
 
-        /* ส่วนท้ายล่างสุด */
         .footer-section {
             position: absolute;
             bottom: 12px;
             right: 80px;
             font-size: 12px;
-            color: #6e6e73;
+            color: #e5d5d8;
             font-weight: 500;
             z-index: 4;
             pointer-events: none;
@@ -347,21 +420,18 @@
         /* ------------------ LIGHTBOX MODAL ------------------ */
         .lightbox-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100dvh;
-            background: rgba(0, 0, 0, 0.72);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             z-index: 9999;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 24px;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
         }
 
         .lightbox-overlay.active {
@@ -370,14 +440,15 @@
         }
 
         .lightbox-content {
+            position: relative;
             max-width: 90vw;
             max-height: 85dvh;
             border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
-            transform: scale(0.88);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            background: #000;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+            transform: scale(0.92);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: #111;
         }
 
         .lightbox-overlay.active .lightbox-content {
@@ -385,24 +456,63 @@
         }
 
         .lightbox-content img {
-            width: 100%;
-            height: 100%;
+            max-width: 90vw;
             max-height: 85dvh;
             object-fit: contain;
             display: block;
         }
 
+        .lightbox-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-btn:hover {
+            background: #9e001c;
+        }
+
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: #9e001c;
+        }
+
         body.lightbox-open .page-container {
-            filter: grayscale(100%) blur(8px);
-            transform: scale(0.98);
+            filter: grayscale(100%) blur(6px);
+            transform: scale(0.985);
             pointer-events: none;
         }
 
-        /* =========================================================
-           RESPONSIVE BREAKPOINTS (ไอแพด / แท็บเล็ต และ มือถือ)
-           ========================================================= */
-
-        /* แท็บเล็ต / ไอแพด (หน้าจอไม่เกิน 1024px) */
+        /* ------------------ RESPONSIVE ------------------ */
         @media (max-width: 1024px) {
             .content-wrapper {
                 padding: 32px 40px 36px 40px;
@@ -412,7 +522,8 @@
                 gap: 24px;
             }
 
-            .activity-img-wrapper {
+            .activity-img-wrapper,
+            .sk-img {
                 width: 260px;
             }
 
@@ -421,7 +532,7 @@
             }
 
             .activity-img-grid.count-2 .activity-img-box,
-            .activity-img-grid.count-3 .activity-img-box,
+            .activity-img-grid.count-3 .activity-img-box:not(:first-child),
             .activity-img-grid.count-more .activity-img-box {
                 height: 82px;
             }
@@ -431,7 +542,6 @@
             }
         }
 
-        /* มือถือ (หน้าจอไม่เกิน 600px) */
         @media (max-width: 600px) {
             .content-wrapper {
                 padding: 24px 20px 34px 20px;
@@ -448,17 +558,29 @@
             .activities-scroll-container {
                 padding-right: 4px;
                 padding-bottom: 36px;
-                gap: 28px;
+                gap: 24px;
             }
 
             .activity-item {
                 flex-direction: column;
                 gap: 14px;
-                padding: 4px 0;
+                padding: 14px;
             }
 
-            .activity-img-wrapper {
+            .skeleton-overlay {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+                padding: 14px;
+            }
+
+            .activity-img-wrapper,
+            .sk-img {
                 width: 100%;
+            }
+
+            .sk-img {
+                height: 120px;
             }
 
             .activity-img-grid.count-1 .activity-img-box {
@@ -466,14 +588,19 @@
             }
 
             .activity-img-grid.count-2 .activity-img-box,
-            .activity-img-grid.count-3 .activity-img-box,
+            .activity-img-grid.count-3 .activity-img-box:not(:first-child),
             .activity-img-grid.count-more .activity-img-box {
                 height: 120px;
             }
 
-            .activity-img-box {
-                border-radius: 12px;
+            .lightbox-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
             }
+
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
 
             .footer-section {
                 left: 20px;
@@ -481,7 +608,7 @@
                 bottom: 10px;
                 font-size: 11px;
                 text-align: center;
-                background: rgba(255, 255, 255, 0.85);
+                background: rgba(58, 0, 11, 0.85);
                 padding: 2px 8px;
                 border-radius: 6px;
             }
@@ -490,169 +617,316 @@
 </head>
 <body>
 
-    <!-- หน้าโหลดต้อนรับคณะกรรมการ -->
-    <div class="welcome-preloader" id="welcomePreloader">
+    <div class="welcome-preloader" id="welcomePreloader" onclick="dismissPreloader()">
         <p class="welcome-text">ยินดีต้อนรับท่านคณะกรรมการทุกท่าน</p>
         <div class="loader-spinner" aria-label="กำลังโหลด"></div>
+        <span class="welcome-skip-hint">คลิกเพื่อเข้าสู่หน้ากิจกรรมทันที</span>
     </div>
 
     <div class="page-container">
-        <!-- ภาพพื้นหลังตรึงตำแหน่ง -->
         <div class="header-bg"></div>
         <div class="footer-bg"></div>
         <div class="gradient-overlay"></div>
 
         <div class="content-wrapper">
-            <!-- หัวข้อหลัก -->
             <div class="top-section">
-                <h1 class="activities-title">A<span class="orange-c">C</span>TIVITIES</h1>
+                <h1 class="activities-title">A<span class="yellow-c">C</span>TIVITIES</h1>
                 <h2 class="sub-title">กิจกรรมนอกเหนือเพิ่มเติม</h2>
             </div>
 
-            <!-- พื้นที่เลื่อนเฉพาะรายการกิจกรรม -->
-            <div class="activities-scroll-container">
-                
-                <!-- กิจกรรมที่ 1 -->
-                <div class="activity-item">
+            <div class="activities-scroll-container" id="activitiesScrollContainer">
+
+
+                 <div class="activity-item">
+                    <div class="skeleton-overlay" aria-hidden="true">
+                        <div class="sk-block sk-img"></div>
+                        <div class="sk-lines">
+                            <div class="sk-block sk-line-sm"></div>
+                            <div class="sk-block sk-line-lg"></div>
+                            <div class="sk-block sk-line-md"></div>
+                            <div class="sk-block sk-line-md short"></div>
+                        </div>
+                    </div>
                     <div class="activity-img-wrapper">
-                        <div class="activity-img-grid count-2">
-                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ปฐม/IMG_6125.JPG" alt="Img 1"></div>
-                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ปฐม/IMG_6126 2.JPG" alt="Img 2"></div>
+                        <div class="activity-img-grid count-3">
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/วงโย/IMG_6430 2.JPG" decoding="async" alt="กิจกรรมปฐมนิเทศ รับลูกเรือ ภาพที่ 1"></div>
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/วงโย/IMG_6435.JPG" decoding="async" alt="กิจกรรมปฐมนิเทศ รับลูกเรือ ภาพที่ 2"></div>
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/วงโย/IMG_6438.jpg" decoding="async" alt="กิจกรรมปฐมนิเทศ รับลูกเรือ ภาพที่ 2"></div>
                         </div>
                         <span class="img-hint">คลิกเพื่อดูรูปภาพ</span>
                     </div>
                     <div class="activity-info">
                         <span class="activity-date">กิจกรรมที่ 1</span>
-                        <h3 class="activity-title">กิจกรรมปฐมนิเทศ “รับลูกเรือ” ประจำปีการศึกษา 2569</h3>
-                        <p class="activity-desc">ปฏิบัติหน้าที่คณะกรรมการสภานักเรียนในกิจกรรมปฐมนิเทศ “รับลูกเรือ” ประจำปีการศึกษา 2569 โดยได้รับมอบหมายให้เป็นพี่เลี้ยงดูแลนักเรียนชั้นมัธยมศึกษาปีที่ 1/4 ทำหน้าที่อำนวยความสะดวก ควบคุมดูแลความเรียบร้อย สร้างความสนุกสนาน และนำพานักเรียนเข้าร่วมกิจกรรมฐานต่าง ๆ ให้เป็นไปอย่างราบรื่นและปลอดภัย</p>
+                        <h3 class="activity-title">สมโภช 123 ปี จังหวัดสมุทรสงคราม</h3>
+                        <p class="activity-desc">ได้รับการคัดเลือกให้เป็นตัวแทนของโรงเรียนถาวรานุกูลในการถือป้ายนำขบวนวงโยธวาทิต ในงานสมโภช 123 ปี จังหวัดสมุทรสงคราม ซึ่งเป็นส่วนสำคัญที่ช่วยสร้างความสวยงามและความสง่างามให้แก่รูปขบวน 
+                            “เพราะวงโยธวาทิตไม่ได้มีเพียงคนเดียว” ประสบการณ์ครั้งนี้จึงทำให้ผมได้เรียนรู้ทักษะการทำงานเป็นทีมร่วมกับสมาชิกในวงจำนวนมากอย่างแท้จริง
+เนื่องจากเป็นงานพิธีสำคัญระดับจังหวัด จึงต้องฝึกซ้อมอย่างต่อเนื่องเป็นเวลานาน ทำให้ผมได้ฝึกฝนระเบียบวินัยและการบริหารจัดการเวลาระหว่างการซ้อมกับการเรียนให้ลงตัว นอกจากนี้ การทำหน้าที่ในฐานะตัวแทนโรงเรียนยังมาพร้อมกับความคาดหวัง ผมจึงได้เรียนรู้การควบคุมสมาธิและรับมือกับสภาวะกดดัน เพื่อปฏิบัติหน้าที่ที่ได้รับมอบหมายให้ออกมาสมบูรณ์แบบและเกิดข้อผิดพลาดน้อยที่สุด
+</p>
                     </div>
                 </div>
 
-                <!-- กิจกรรมที่ 2 -->
                 <div class="activity-item">
+                    <div class="skeleton-overlay" aria-hidden="true">
+                        <div class="sk-block sk-img"></div>
+                        <div class="sk-lines">
+                            <div class="sk-block sk-line-sm"></div>
+                            <div class="sk-block sk-line-lg"></div>
+                            <div class="sk-block sk-line-md"></div>
+                            <div class="sk-block sk-line-md short"></div>
+                        </div>
+                    </div>
                     <div class="activity-img-wrapper">
                         <div class="activity-img-grid count-2">
-                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/เลือกตั้ง2/IMG_8589 2.JPG" alt="Activity 2-1"></div>
-                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/เลือกตั้ง/1.JPG" alt="Activity 2-2"></div>
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/รับลูกเรือ/IMG_6125.JPG" decoding="async" alt="กิจกรรมปฐมนิเทศ รับลูกเรือ ภาพที่ 1"></div>
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/รับลูกเรือ/IMG_6126 2.JPG" decoding="async" alt="กิจกรรมปฐมนิเทศ รับลูกเรือ ภาพที่ 2"></div>
                         </div>
                         <span class="img-hint">คลิกเพื่อดูรูปภาพ</span>
                     </div>
                     <div class="activity-info">
                         <span class="activity-date">กิจกรรมที่ 2</span>
-                        <h3 class="activity-title">การเลือกตั้งคณะกรรมการสภานักเรียน ประจำปีการศึกษา 2569</h3>
-                        <p class="activity-desc">ปฏิบัติหน้าที่คณะกรรมการสภานักเรียนในการกำกับดูแล อำนวยความสะดวก และควบคุมความเรียบร้อยของการเลือกตั้งคณะกรรมการสภานักเรียน ประจำปีการศึกษา 2569 เพื่อให้การดำเนินงานเป็นไปด้วยความโปร่งใส ยุติธรรม และเป็นระเบียบเรียบร้อย</p>
+                        <h3 class="activity-title">กิจกรรมปฐมนิเทศ “รับลูกเรือ” ประจำปีการศึกษา 2569</h3>
+                        <p class="activity-desc">ปฏิบัติหน้าที่คณะกรรมการสภานักเรียนในกิจกรรมปฐมนิเทศ “รับลูกเรือ” ประจำปีการศึกษา 2569 โดยได้รับมอบหมายให้เป็นพี่เลี้ยงดูแลนักเรียนชั้นมัธยมศึกษาปีที่ 1/4 ทำหน้าที่อำนวยความสะดวก ควบคุมดูแลความเรียบร้อย สร้างความสนุกสนาน และนำพานักเรียนเข้าร่วมกิจกรรมฐานต่าง ๆ ให้เป็นไปอย่างราบรื่นและปลอดภัย</p>
                     </div>
                 </div>
 
-                <!-- กิจกรรมที่ 3 -->
                 <div class="activity-item">
+                    <div class="skeleton-overlay" aria-hidden="true">
+                        <div class="sk-block sk-img"></div>
+                        <div class="sk-lines">
+                            <div class="sk-block sk-line-sm"></div>
+                            <div class="sk-block sk-line-lg"></div>
+                            <div class="sk-block sk-line-md"></div>
+                            <div class="sk-block sk-line-md short"></div>
+                        </div>
+                    </div>
                     <div class="activity-img-wrapper">
-                        <div class="activity-img-grid count-1">
-                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ลอยกระทง/IMG_8595 2.JPG" alt="Img 1"></div>
+                        <div class="activity-img-grid count-2">
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/เลือกตั้ง2/IMG_8589 2.JPG" decoding="async" alt="การเลือกตั้งคณะกรรมการสภานักเรียน ภาพที่ 1"></div>
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/เลือกตั้ง/1.JPG" decoding="async" alt="การเลือกตั้งคณะกรรมการสภานักเรียน ภาพที่ 2"></div>
                         </div>
                         <span class="img-hint">คลิกเพื่อดูรูปภาพ</span>
                     </div>
                     <div class="activity-info">
                         <span class="activity-date">กิจกรรมที่ 3</span>
-                        <h3 class="activity-title">พิกุลรัตน์วัฒน์ยืนยง</h3>
-                        <p class="activity-desc">ปฏิบัติหน้าที่คณะกรรมการสภานักเรียนในการวางแผนและดำเนินงานจัดกิจกรรม “พิกุลรัตน์วัฒน์ยืนยง” เพื่อร่วมอนุรักษ์และสืบสานประเพณีลอยกระทงอันดีงามของไทยให้ดำเนินไปอย่างเรียบร้อย</p>
+                        <h3 class="activity-title">การเลือกตั้งคณะกรรมการสภานักเรียน ประจำปีการศึกษา 2569</h3>
+                        <p class="activity-desc">ปฏิบัติหน้าที่คณะกรรมการสภานักเรียนในการกำกับดูแล อำนวยความสะดวก และควบคุมความเรียบร้อยของการเลือกตั้งคณะกรรมการสภานักเรียน ประจำปีการศึกษา 2569 เพื่อให้การดำเนินงานเป็นไปด้วยความโปร่งใส ยุติธรรม และเป็นระเบียบเรียบร้อย</p>
                     </div>
                 </div>
 
-                <!-- กิจกรรมที่ 4 -->
                 <div class="activity-item">
+                    <div class="skeleton-overlay" aria-hidden="true">
+                        <div class="sk-block sk-img"></div>
+                        <div class="sk-lines">
+                            <div class="sk-block sk-line-sm"></div>
+                            <div class="sk-block sk-line-lg"></div>
+                            <div class="sk-block sk-line-md"></div>
+                            <div class="sk-block sk-line-md short"></div>
+                        </div>
+                    </div>
                     <div class="activity-img-wrapper">
-                        <div class="activity-img-grid count-2">
-                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ประชุม/IMG_8592 2.JPG" alt="Activity 2-1"></div>
-                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ประชุม/IMG_8593 2.JPG" alt="Activity 2-2"></div>
+                        <div class="activity-img-grid count-1">
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ลอยกระทง/IMG_8595 2.JPG" loading="lazy" decoding="async" alt="กิจกรรมพิกุลรัตน์วัฒน์ยืนยง"></div>
                         </div>
                         <span class="img-hint">คลิกเพื่อดูรูปภาพ</span>
                     </div>
                     <div class="activity-info">
                         <span class="activity-date">กิจกรรมที่ 4</span>
-                        <h3 class="activity-title">ประชุมผู้ปกครอง</h3>
-                        <p class="activity-desc">ปฏิบัติหน้าที่ในฐานะคณะกรรมการสภานักเรียนในการต้อนรับ ให้ข้อมูล และอำนวยความสะดวกด้านสถานที่และการจราจรแก่ผู้ปกครองที่เดินทางมาเข้าร่วมการประชุมผู้ปกครอง ประจำปีการศึกษา 2569 ให้เป็นไปด้วยความเรียบร้อย</p>
+                        <h3 class="activity-title">พิกุลรัตน์วัฒน์ยืนยง</h3>
+                        <p class="activity-desc">ปฏิบัติหน้าที่คณะกรรมการสภานักเรียนในการวางแผนและดำเนินงานจัดกิจกรรม “พิกุลรัตน์วัฒน์ยืนยง” เพื่อร่วมอนุรักษ์และสืบสานประเพณีลอยกระทงอันดีงามของไทยให้ดำเนินไปอย่างเรียบร้อย</p>
                     </div>
                 </div>
 
-                <!-- กิจกรรมที่ 5 -->
                 <div class="activity-item">
                     <div class="activity-img-wrapper">
-                        <div class="activity-img-grid count-1">
-                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/มุฑิ/IMG_8587 2.JPG" alt="Activity 5"></div>
+                        <div class="activity-img-grid count-2">
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ประชุม/IMG_8592 2.JPG" loading="lazy" decoding="async" alt="ประชุมผู้ปกครอง ภาพที่ 1"></div>
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ประชุม/IMG_8593 2.JPG" loading="lazy" decoding="async" alt="ประชุมผู้ปกครอง ภาพที่ 2"></div>
                         </div>
                         <span class="img-hint">คลิกเพื่อดูรูปภาพ</span>
                     </div>
                     <div class="activity-info">
                         <span class="activity-date">กิจกรรมที่ 5</span>
-                        <h3 class="activity-title">พิธีมุทิตาจิตแสดงกตเวทิตาคุณ</h3>
-                        <p class="activity-desc">ปฏิบัติหน้าที่คณะกรรมการสภานักเรียนในการจัดเตรียมสถานที่ อำนวยความสะดวก และควบคุมดูแลความเรียบร้อยตลอดพิธีมุทิตาจิต เพื่อแสดงความกตัญญูกตเวทีแด่คณะครูผู้เกษียณอายุราชการ ให้ดำเนินไปอย่างสมเกียรติและลุล่วงด้วยดี</p>
+                        <h3 class="activity-title">ประชุมผู้ปกครอง</h3>
+                        <p class="activity-desc">ปฏิบัติหน้าที่ในฐานะคณะกรรมการสภานักเรียนในการต้อนรับ ให้ข้อมูล และอำนวยความสะดวกด้านสถานที่และการจราจรแก่ผู้ปกครองที่เดินทางมาเข้าร่วมการประชุมผู้ปกครอง ประจำปีการศึกษา 2569 ให้เป็นไปด้วยความเรียบร้อย</p>
                     </div>
                 </div>
 
-                <!-- กิจกรรมที่ 6 -->
                 <div class="activity-item">
                     <div class="activity-img-wrapper">
                         <div class="activity-img-grid count-1">
-                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ทำบุญ/IMG_4204 2.JPG" alt="Activity 6"></div>
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/มุฑิ/IMG_8587 2.JPG" loading="lazy" decoding="async" alt="พิธีมุทิตาจิตแสดงกตเวทิตาคุณ"></div>
                         </div>
                         <span class="img-hint">คลิกเพื่อดูรูปภาพ</span>
                     </div>
                     <div class="activity-info">
                         <span class="activity-date">กิจกรรมที่ 6</span>
+                        <h3 class="activity-title">พิธีมุทิตาจิตแสดงกตเวทิตาคุณ</h3>
+                        <p class="activity-desc">ปฏิบัติหน้าที่คณะกรรมการสภานักเรียนในการจัดเตรียมสถานที่ อำนวยความสะดวก และควบคุมดูแลความเรียบร้อยตลอดพิธีมุทิตาจิต เพื่อแสดงความกตัญญูกตเวทีแด่คณะครูผู้เกษียณอายุราชการ ให้ดำเนินไปอย่างสมเกียรติและลุล่วงด้วยดี</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-img-wrapper">
+                        <div class="activity-img-grid count-1">
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ทำบุญ/IMG_4204 2.JPG" loading="lazy" decoding="async" alt="พิธีทำบุญปัณรสมวารและพิธีสมโภชรูปหล่อสมภารเที่ยง ปัณฑิโต"></div>
+                        </div>
+                        <span class="img-hint">คลิกเพื่อดูรูปภาพ</span>
+                    </div>
+                    <div class="activity-info">
+                        <span class="activity-date">กิจกรรมที่ 7</span>
                         <h3 class="activity-title">พิธีทำบุญปัณรสมวารและพิธีสมโภชรูปหล่อสมภารเที่ยง ปัณฑิโต</h3>
                         <p class="activity-desc">ได้รับคัดเลือกให้เป็นหนึ่งในผู้แทนคณะกรรมการสภานักเรียนร่วมถวายเครื่องสังฆทานและผ้าไตรแด่พระสงฆ์ เนื่องในพิธีทำบุญปัณรสมวาร (15 วัน) เพื่อถวายเป็นพระราชกุศลแด่สมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง และพิธีสมโภชรูปหล่อสมภารเที่ยง ปัณฑิโต</p>
+                    </div>
+                </div>
+
+                 <div class="activity-item">
+                    <div class="activity-img-wrapper">
+                        <div class="activity-img-grid count-2">
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/งานศพ/IMG_4124.JPG" loading="lazy" decoding="async" alt="พิธีมุทิตาจิตแสดงกตเวทิตาคุณ"></div>
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/งานศพ/งานดำ1.png" loading="lazy" decoding="async" alt="พิธีมุทิตาจิตแสดงกตเวทิตาคุณ"></div>
+                        </div>
+                        <span class="img-hint">คลิกเพื่อดูรูปภาพ</span>
+                    </div>
+                    <div class="activity-info">
+                        <span class="activity-date">กิจกรรมที่ 8</span>
+                        <h3 class="activity-title">จิตอาสาสาธารณะ</h3>
+                        <p class="activity-desc">ได้อาสาสมัครและลงชื่อเข้าร่วมปฏิบัติภารกิจภายนอกสถานศึกษา ในฐานะตัวแทนคณะกรรมการสภานักเรียน ทำหน้าที่อำนวยความสะดวกและให้บริการเสิร์ฟน้ำแก่ผู้มาร่วมงานฌาปนกิจศพ การก้าวออกมารับหน้าที่ด้วยความสมัครใจในครั้งนี้ สะท้อนถึงจิตสาธารณะ ความกระตือรือร้น และความพร้อมในการช่วยเหลือสังคม</p>
+                    </div>
+                </div>
+
+                  <div class="activity-item">
+                    <div class="activity-img-wrapper">
+                        <div class="activity-img-grid count-2">
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ปลูกป่า/IMG_7177.JPG" loading="lazy" decoding="async" alt="พิธีมุทิตาจิตแสดงกตเวทิตาคุณ"></div>
+                            <div class="activity-img-box" onclick="openLightbox(this.querySelector('img'))"><img src="pic/ปลูกป่า/IMG_7179.JPG" loading="lazy" decoding="async" alt="พิธีมุทิตาจิตแสดงกตเวทิตาคุณ"></div>
+                        </div>
+                        <span class="img-hint">คลิกเพื่อดูรูปภาพ</span>
+                    </div>
+                    <div class="activity-info">
+                        <span class="activity-date">กิจกรรมที่ 9</span>
+                        <h3 class="activity-title">กิจกรรมปลูกป่าชายเลน</h3>
+                        <p class="activity-desc">ไเข้าร่วมกิจกรรมจิตอาสาปลูกป่าเพื่อฟื้นฟูระบบนิเวศป่าชายเลน ร่วมกับหน่วยฝึกนักศึกษาวิชาทหาร มณฑลทหารบกที่ 16
+ปัจุบันพื้นทีป่าชายเลนลดลงไปมาก กิจกรรมครั้งนี้จึงช่วยปลูกฝังจิตสำนึกด้านการอนุรักษ์สิ่งแวดล้อม ความมีระเบียบวินัย และทักษะการทำงานร่วมกับผู้อื่นเพื่อสร้างประโยชน์ให้แก่ส่วนรวม</p>
                     </div>
                 </div>
 
             </div>
 
             <div class="footer-section">
-                <span>King Mongkut's University of Technology Thonburi</span>
+                <span>Thammasat University</span>
             </div>
         </div>
     </div>
 
-    <!-- Lightbox Modal Container -->
     <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+        <button type="button" class="lightbox-close" aria-label="ปิดหน้าต่างรูปภาพ" onclick="closeLightbox()">✕</button>
+        <button type="button" class="lightbox-btn lightbox-prev" aria-label="รูปก่อนหน้า" onclick="event.stopPropagation(); stepLightbox(-1)">‹</button>
         <div class="lightbox-content" onclick="event.stopPropagation()">
             <img id="lightboxImg" src="" alt="Zoomed Activity Image">
         </div>
+        <button type="button" class="lightbox-btn lightbox-next" aria-label="รูปถัดไป" onclick="event.stopPropagation(); stepLightbox(1)">›</button>
     </div>
 
     <script>
-        // ควบคุมหน้าโหลดต้อนรับให้ค่อยๆ จางหายไปเมื่อโหลดเสร็จ
-        window.addEventListener('load', function () {
+        let preloaderDismissed = false;
+        let autoDismissTimer = null;
+        let skeletonStarted = false;
+
+        function runShortSkeleton() {
+            if (skeletonStarted) return;
+            skeletonStarted = true;
+            initScrollReveal();
+
+            const overlays = document.querySelectorAll('.skeleton-overlay');
+            setTimeout(() => {
+                overlays.forEach((overlay) => {
+                    overlay.classList.add('is-done');
+                    setTimeout(() => overlay.remove(), 280);
+                });
+            }, 450);
+        }
+
+        function dismissPreloader() {
+            if (preloaderDismissed) return;
+            preloaderDismissed = true;
+            clearTimeout(autoDismissTimer);
+
             const preloader = document.getElementById('welcomePreloader');
-            setTimeout(function () {
-                preloader.classList.add('fade-out');
-                // ลบออกจาก DOM หลังแอนิเมชันจางจบเพื่อไม่ให้กินทรัพยากรเครื่อง
-                setTimeout(function () {
-                    preloader.remove();
-                }, 850);
-            }, 1800); // แสดงค้างไว้ 1.8 วินาทีก่อนเริ่มจาง (ปรับตัวเลขนี้ได้ตามต้องการ)
+            if (!preloader) {
+                runShortSkeleton();
+                return;
+            }
+
+            preloader.classList.add('fade-out');
+            runShortSkeleton();
+            setTimeout(() => preloader.remove(), 480);
+        }
+
+        // เริ่มทำงานทันทีที่โครงสร้าง HTML พร้อม ไม่ต้องรอรูปใหญ่โหลดครบทุกใบ
+        document.addEventListener('DOMContentLoaded', function () {
+            autoDismissTimer = setTimeout(dismissPreloader, 750);
         });
 
+        function initScrollReveal() {
+            const container = document.getElementById('activitiesScrollContainer');
+            const items = document.querySelectorAll('.activity-item');
+
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(item => item.classList.add('is-visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { root: container, threshold: 0.05 }
+            );
+
+            items.forEach(item => observer.observe(item));
+        }
+
+        const galleryImages = Array.from(document.querySelectorAll('.activity-img-box img'));
+        let currentIndex = 0;
+
         function openLightbox(imgElement) {
-            const overlay = document.getElementById('lightboxOverlay');
-            const lightboxImg = document.getElementById('lightboxImg');
-            
-            lightboxImg.src = imgElement.src;
+            currentIndex = Math.max(0, galleryImages.indexOf(imgElement));
+            updateLightboxImage();
             document.body.classList.add('lightbox-open');
-            overlay.classList.add('active');
+            document.getElementById('lightboxOverlay').classList.add('active');
+        }
+
+        function updateLightboxImage() {
+            const target = galleryImages[currentIndex];
+            const lightboxImg = document.getElementById('lightboxImg');
+            if (target) {
+                lightboxImg.src = target.src;
+                lightboxImg.alt = target.alt || 'Zoomed Activity Image';
+            }
+        }
+
+        function stepLightbox(direction) {
+            if (!galleryImages.length) return;
+            currentIndex = (currentIndex + direction + galleryImages.length) % galleryImages.length;
+            updateLightboxImage();
         }
 
         function closeLightbox() {
-            const overlay = document.getElementById('lightboxOverlay');
-            
-            overlay.classList.remove('active');
+            document.getElementById('lightboxOverlay').classList.remove('active');
             document.body.classList.remove('lightbox-open');
         }
 
         document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') {
-                closeLightbox();
-            }
+            const isOpen = document.getElementById('lightboxOverlay').classList.contains('active');
+            if (!isOpen) return;
+            if (event.key === 'Escape') closeLightbox();
+            if (event.key === 'ArrowLeft') stepLightbox(-1);
+            if (event.key === 'ArrowRight') stepLightbox(1);
         });
     </script>
 
